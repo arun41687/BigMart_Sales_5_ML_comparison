@@ -1,0 +1,14 @@
+feature,importance
+Outlet_Type,0.29375708
+Item_MRP,0.24821757
+Outlet_Age,0.1284381
+Outlet_Avg_Sales,0.11550372
+Outlet_Std_Sales,0.070562735
+Price_per_Visibility,0.055584066
+Outlet_Size,0.026806653
+Item_Visibility_MeanRatio,0.012987559
+Item_Visibility,0.011967308
+Item_Type_Combined,0.011911694
+Outlet_Location_Type,0.0110218935
+Item_Weight,0.008078336
+Item_Fat_Content,0.0051632887

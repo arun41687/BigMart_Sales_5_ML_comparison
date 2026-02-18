@@ -1,0 +1,12 @@
+KEY INSIGHTS FROM EXPLORATORY DATA ANALYSIS
+======================================================================
+
+1. Target variable is right-skewed (skew=1.18). Consider log transformation for linear models.
+2. Top 3 features by correlation: Item_MRP (0.568), Outlet_Avg_Sales (0.491), Outlet_Median_Sales (0.489)
+3. Best performing outlet: OUT027 (avg sales: 3694.04)
+   Worst performing outlet: OUT010 (avg sales: 339.35)
+4. Best selling category: Starchy Foods (avg: 2374.33)
+5. Item_MRP correlation with sales: 0.568 - Strong relationship
+6. Total features available: 19 (excluding target)
+   - Numerical: 10
+   - Categorical: 9

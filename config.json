@@ -1,0 +1,192 @@
+{
+  "data": {
+    "train_file": "train_v9rqX0R.csv",
+    "test_file": "test_AbJTz2l.csv",
+    "submission_file": "sample_submission_8RXa3c6.csv",
+    "output_submission": "submission.csv",
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5
+  },
+  
+  "preprocessing": {
+    "missing_values": {
+      "Item_Weight": {
+        "strategy": "mean_by_group",
+        "group_by": "Item_Identifier"
+      },
+      "Outlet_Size": {
+        "strategy": "mode_by_group",
+        "group_by": "Outlet_Type"
+      }
+    },
+    "fat_content_mapping": {
+      "LF": "Low Fat",
+      "low fat": "Low Fat",
+      "Low Fat": "Low Fat",
+      "reg": "Regular",
+      "regular": "Regular",
+      "Regular": "Regular"
+    },
+    "visibility_zero_handling": {
+      "strategy": "mean_by_group",
+      "group_by": "Item_Type"
+    }
+  },
+  
+  "feature_engineering": {
+    "outlet_age_year": 2013,
+    "mrp_bins": [0, 100, 200, 1000],
+    "mrp_labels": ["Low", "Medium", "High"],
+    "create_features": [
+      "Outlet_Age",
+      "Item_MRP_Category",
+      "Item_Visibility_MeanRatio",
+      "Price_per_Visibility",
+      "Outlet_Avg_Sales",
+      "Item_Type_Combined"
+    ]
+  },
+  
+  "encoding": {
+    "linear_models": {
+      "categorical_encoding": "onehot",
+      "scaling": "standard",
+      "exclude_high_cardinality": ["Item_Identifier"]
+    },
+    "tree_models": {
+      "categorical_encoding": "label",
+      "scaling": "none",
+      "handle_missing_native": true
+    }
+  },
+  
+  "models": {
+    "ridge_regression": {
+      "enabled": true,
+      "params": {
+        "alpha": [0.1, 1.0, 10.0, 100.0],
+        "fit_intercept": [true],
+        "solver": ["auto"]
+      },
+      "tuning": {
+        "method": "grid",
+        "n_iter": 10,
+        "cv": 5
+      }
+    },
+    
+    "decision_tree": {
+      "enabled": true,
+      "params": {
+        "max_depth": [10, 15, 20, 25, null],
+        "min_samples_split": [2, 5, 10],
+        "min_samples_leaf": [1, 2, 4],
+        "random_state": [42]
+      },
+      "tuning": {
+        "method": "randomized",
+        "n_iter": 15,
+        "cv": 5
+      }
+    },
+    
+    "random_forest": {
+      "enabled": true,
+      "params": {
+        "n_estimators": [100, 200, 300, 500],
+        "max_depth": [10, 15, 20, 25, null],
+        "min_samples_split": [2, 5, 10],
+        "min_samples_leaf": [1, 2, 4],
+        "max_features": ["sqrt", "log2"],
+        "random_state": [42],
+        "n_jobs": [-1]
+      },
+      "tuning": {
+        "method": "randomized",
+        "n_iter": 25,
+        "cv": 5
+      }
+    },
+    
+    "xgboost": {
+      "enabled": true,
+      "params": {
+        "learning_rate": [0.01, 0.05, 0.1, 0.2],
+        "max_depth": [3, 5, 7, 9],
+        "n_estimators": [100, 200, 300, 500],
+        "subsample": [0.7, 0.8, 0.9, 1.0],
+        "colsample_bytree": [0.7, 0.8, 0.9, 1.0],
+        "min_child_weight": [1, 3, 5],
+        "gamma": [0, 0.1, 0.2],
+        "random_state": [42],
+        "n_jobs": [-1]
+      },
+      "tuning": {
+        "method": "randomized",
+        "n_iter": 30,
+        "cv": 5,
+        "early_stopping_rounds": 50
+      }
+    },
+    
+    "lightgbm": {
+      "enabled": true,
+      "params": {
+        "learning_rate": [0.01, 0.05, 0.1],
+        "num_leaves": [31, 50, 70, 100],
+        "n_estimators": [100, 200, 300, 500],
+        "min_child_samples": [20, 30, 50],
+        "subsample": [0.8, 0.9, 1.0],
+        "colsample_bytree": [0.8, 0.9, 1.0],
+        "random_state": [42],
+        "n_jobs": [-1],
+        "verbose": [-1]
+      },
+      "tuning": {
+        "method": "randomized",
+        "n_iter": 25,
+        "cv": 5,
+        "early_stopping_rounds": 50
+      }
+    },
+    
+    "gradient_boosting": {
+      "enabled": true,
+      "params": {
+        "learning_rate": [0.01, 0.05, 0.1],
+        "n_estimators": [100, 200, 300],
+        "max_depth": [3, 5, 7],
+        "min_samples_split": [2, 5, 10],
+        "min_samples_leaf": [1, 2, 4],
+        "subsample": [0.8, 0.9, 1.0],
+        "random_state": [42]
+      },
+      "tuning": {
+        "method": "randomized",
+        "n_iter": 20,
+        "cv": 5
+      }
+    }
+  },
+  
+  "evaluation": {
+    "primary_metric": "neg_root_mean_squared_error",
+    "secondary_metrics": ["neg_mean_absolute_error", "r2"],
+    "scoring_display": {
+      "neg_root_mean_squared_error": "RMSE",
+      "neg_mean_absolute_error": "MAE",
+      "r2": "R²"
+    },
+    "target_rmse": 1100
+  },
+  
+  "output": {
+    "models_dir": "models",
+    "results_dir": "results",
+    "plots_dir": "plots",
+    "save_best_model": true,
+    "save_all_models": false,
+    "results_csv": "model_results.csv"
+  }
+}

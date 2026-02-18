@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Model files (large binary files)
+*.pkl
+
+# Data files (optional - uncomment if you want to exclude large CSVs)
+# *.csv
+
+# Processed outputs (can be regenerated)
+processed_*.csv
+train_with_predictions.csv
+submission.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
